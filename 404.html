@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TeamLingua 已搬家 → teamlingua.app</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://teamlingua.app/">
+<meta http-equiv="refresh" content="0; url=https://teamlingua.app/">
+<script>
+/* Redirect to https://teamlingua.app keeping path, query (e.g. ?src=...&invite=...) and hash.
+   This page is served for /teamlingua/ (mirror), /teamlingua/privacy.html and any 404 under /teamlingua/. */
+(function () {
+  try {
+    var p = location.pathname || '/';
+    p = p.replace(/^\/teamlingua(?=\/|$)/, '');      // drop the project-page prefix
+    if (p === '' ) p = '/';
+    p = p.replace(/\/index\.html$/, '/');            // /index.html -> /
+    var dest = 'https://teamlingua.app' + p + (location.search || '') + (location.hash || '');
+    var a = document.getElementById('go'); if (a) a.href = dest;
+    // old mirror service worker is no longer needed
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    }
+    location.replace(dest);
+  } catch (e) { location.replace('https://teamlingua.app/'); }
+})();
+</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#FFFBF2;color:#333;text-align:center;padding:18vh 24px}a{color:#6D28D9;font-weight:600}</style>
+</head>
+<body>
+<h1>TeamLingua 已搬到新地址</h1>
+<p>TeamLingua has moved to <a id="go" href="https://teamlingua.app/">teamlingua.app</a>. Redirecting…</p>
+<noscript><p><a href="https://teamlingua.app/">https://teamlingua.app</a></p></noscript>
+</body>
+</html>
